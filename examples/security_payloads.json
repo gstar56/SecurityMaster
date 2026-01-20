@@ -1,0 +1,14 @@
+[
+  { "security_type": "equity", "symbol": "aapl", "name": "Apple Inc.", "currency": "usd", "exchange": "NASDAQ" },
+  { "security_type": "equity", "symbol": "msft", "name": "Microsoft", "exchange": "NASDAQ" },
+  { "security_type": "etf", "symbol": "spy", "name": "SPDR S&P 500 ETF", "exchange": "NYSEARCA" },
+  { "security_type": "etf", "symbol": "vti", "name": "Vanguard Total Stock Market ETF", "fund_family": "Vanguard" },
+  { "security_type": "crypto", "symbol": "BTC-USD", "name": "Bitcoin", "quote_currency": "USD" },
+
+  { "security_type": "equity", "symbol": "BTC-USD", "name": "Should Fail (pair-like equity)" },
+  { "security_type": "crypto", "symbol": "ETH-USD", "quote_currency": "EUR", "name": "Should Fail (quote mismatch)" },
+  { "security_type": "etf", "symbol": "   ", "name": "Should Fail (empty symbol)" },
+  { "security_type": "equity", "symbol": "TSLA", "currency": "US", "name": "Should Fail (bad currency length)" },
+  { "security_type": "crypto", "symbol": "-USD", "quote_currency": "USD", "name": "Should Fail (missing base)" }
+]
+
