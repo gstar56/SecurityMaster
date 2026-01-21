@@ -87,7 +87,7 @@ class SecurityBase(BaseModel):
         return cur2
     
 class EquitySecurity(SecurityBase):
-    security_type: Literal["equity"] = ["equity"]
+    security_type: Literal["equity"] = "equity"
 
     exchange: Optional[str] = Field(
         default=None,
@@ -130,7 +130,7 @@ class EtfSecurity(SecurityBase):
         return self
 
 class CryptoSecurity(SecurityBase):
-    security_type: Literal["crypto"] = "etf"
+    security_type: Literal["crypto"] = "crypto"
 
     quote_currency: str = Field(
         default="USD",
