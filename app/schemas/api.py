@@ -3,8 +3,10 @@ from __future__ import annotations
 from typing import Annotated, Literal, Optional, Union
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+from datetime import date
+from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity, OptionSecurity, BondSecurity
+from app.schemas.security_types import OptionType
 
-from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity
 
 
 # -----------------------------
@@ -62,10 +64,32 @@ class CryptoCreate(SecurityCreateBase):
             raise ValueError("quote_currency must be at least 3 characters (e.g., USD)")
         return v2
 
+class BondCreate(SecurityCreateBase):
+    security_type: str = Field("bond", frozen=True)
+    issuer: str = Field(..., min_length=2, max_length=200)
+    coupon_rate: str = Field(..., ge=0.0, le=100.0)
+    maturity_date: date = Field(...)
+    face_value: float = Field(1000.0, gt=0.0)
+
+class OptionCreate(SecurityCreateBase):
+    security_type: str = Field("option", frozen=True)
+    underlying_symbol: str = Field(..., min_length=1, max_length=20)
+    strike: float = Field(..., gt=0.0)
+    expiration: date = Field(...)
+    option_type: OptionType = Field(...)
+
+    @field_validator("underlying_symbol")
+    @classmethod
+    def normalize_underlying_symbol(cls, v: str) -> str:
+        v2 = v.strip().upper()
+        if not v2:
+            raise ValueError("underlying_symbol cannot be empty")
+        return v2
+
 
 # Discriminated union for clean /docs schemas.
 SecurityCreate = Annotated[
-    Union[EquityCreate, EtfCreate, CryptoCreate],
+    Union[EquityCreate, EtfCreate, CryptoCreate, BondCreate, OptionCreate],
     Field(discriminator="security_type"),
 ]
 
@@ -76,7 +100,7 @@ SecurityCreate = Annotated[
 
 # Also make the output security field a discriminated union, so /docs shows the correct subtype.
 SecurityOut = Annotated[
-    Union[EquitySecurity, EtfSecurity, CryptoSecurity],
+    Union[EquitySecurity, EtfSecurity, CryptoSecurity, BondSecurity, OptionSecurity],
     Field(discriminator="security_type"),
 ]
 

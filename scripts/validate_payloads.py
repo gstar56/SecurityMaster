@@ -2,12 +2,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity
+from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity, BondSecurity, OptionSecurity
 
 MODEL_BY_TYPE = {
     "equity": EquitySecurity,
     "etf": EtfSecurity,
-    "crypto": CryptoSecurity
+    "crypto": CryptoSecurity,
+    "bond": BondSecurity,
+    "option": OptionSecurity,
 }
 
 def main() -> None:

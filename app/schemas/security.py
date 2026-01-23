@@ -1,9 +1,13 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timezone, date
 from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_validator
+
+from app.schemas.security_types import SecurityType, OptionType
+
+
 
 class SecurityBase(BaseModel):
     """
@@ -161,3 +165,83 @@ class CryptoSecurity(SecurityBase):
                 raise ValueError("crypto symbol quote must match quote_currency")
         return self
     
+
+class BondSecurity(SecurityBase):
+    security_type: Literal["bond"] = "bond"
+
+    issuer: str = Field(
+        ...,
+        min_length=1,
+        max_length=200,
+        description="Bond issuer"
+    )
+
+    coupon_rate: float = Field(
+        ...,
+        ge=0.0,
+        le=100.0,
+        description="Annual coupon rate as a percent (0 to 100)"
+    )
+
+    maturity_date: date = Field(
+        ...,
+        description="Date the bond matures (YYYY-MM-DD)"
+    )
+
+    @model_validator(mode="after")
+    def bond_rules(self) -> "BondSecurity":
+        """
+        Cross-field bond rules:
+        - Maturity date must be in the future.
+        """
+        if self.maturity_date <= date.today():
+            raise ValueError("maturity_date must be in the future")
+        return self
+    
+
+class OptionSecurity(SecurityBase):
+    security_type: Literal["option"] = "option"
+
+    underlying_symbol: str = Field(
+        ...,
+        min_length=1,
+        max_length=20,
+        description="Underlying Symbol"
+    )
+
+    strike: float = Field(
+        ...,
+        gt=0.0,
+        description="Strike price"
+    )
+
+    expiration: date = Field(
+        ...,
+        description="Expiration date (YYYY-MM-DD)"
+    )
+
+    option_type: OptionType = Field(
+        ...,
+        description="Option type: CALL or PUT"
+    )   
+
+    @field_validator("underlying_symbol")
+    @classmethod
+    def normalize_underlying_symbol(cls, sym: str) -> str:
+        sym2 = sym.strip().upper()
+        if not sym2:
+            raise ValueError("underlying_symbol cannot be empty after trimming")
+        return sym2
+    
+    @model_validator(mode="after")
+    def option_rules(self) -> "OptionSecurity":
+        """
+        Cross-field option rules:
+        - Expiration date must be in the future.
+        """
+        if self.expiration <= date.today():
+            raise ValueError("expiration date must be in the future")
+        if "-" in self.underlying_symbol:
+            raise ValueError("underlying_symbol should not contain '-'")
+        return self
+

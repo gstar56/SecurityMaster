@@ -3,7 +3,7 @@ from __future__ import annotations
 from uuid import uuid4
 
 from app.schemas.api import SecurityCreate, SecurityResponse
-from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity
+from app.schemas.security import CryptoSecurity, EquitySecurity, EtfSecurity, BondSecurity, OptionSecurity
 
 
 # In-memory store (stand-in for a database)
@@ -38,6 +38,28 @@ def create_security(payload: SecurityCreate) -> SecurityResponse:
             currency=payload.currency,
             exchange=payload.exchange,
             fund_family=payload.fund_family,
+        )
+    elif payload.security_type == "bond":
+        security = BondSecurity(
+            security_type="bond",
+            symbol=payload.symbol,
+            name=payload.name,
+            currency=payload.currency,
+            issuer=payload.issuer,
+            coupon_rate=payload.coupon_rate,
+            maturity_date=payload.maturity_date,
+            face_value=payload.face_value,
+        )
+    elif payload.security_type == "option":
+        domain_obj = OptionSecurity(
+            security_type="option",
+            symbol=payload.symbol,
+            name=payload.name,
+            currency=payload.currency,
+            underlying_symbol=payload.underlying_symbol,
+            strike=payload.strike,
+            expiration=payload.expiration,
+            option_type=payload.option_type,
         )
     else:
         # crypto

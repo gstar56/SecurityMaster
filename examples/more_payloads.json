@@ -1,0 +1,41 @@
+[
+  { "security_type": "equity", "symbol": "AAPL", "exchange": "NASDAQ", "currency": "USD" },
+  { "security_type": "equity", "symbol": "MSFT", "exchange": "NASDAQ" },
+  { "security_type": "equity", "symbol": "TSLA" },
+
+  { "security_type": "equity", "symbol": "BTC-USD" },
+  { "security_type": "equity", "symbol": "   " },
+  { "security_type": "equity", "symbol": "AAPL", "currency": "US" },
+
+  { "security_type": "etf", "symbol": "SPY", "exchange": "NYSEARCA" },
+  { "security_type": "etf", "symbol": "VTI", "fund_family": "Vanguard" },
+  { "security_type": "etf", "symbol": "QQQ" },
+
+  { "security_type": "etf", "symbol": "ETH-USD" },
+  { "security_type": "etf", "symbol": "" },
+  { "security_type": "etf", "symbol": "SPY", "currency": "US" },
+
+  { "security_type": "crypto", "symbol": "BTC-USD", "quote_currency": "USD" },
+  { "security_type": "crypto", "symbol": "ETH-USD", "quote_currency": "USD" },
+  { "security_type": "crypto", "symbol": "SOL-USD" },
+
+  { "security_type": "crypto", "symbol": "BTC-USD", "quote_currency": "EUR" },
+  { "security_type": "crypto", "symbol": "-USD", "quote_currency": "USD" },
+  { "security_type": "crypto", "symbol": "   " },
+
+  { "security_type": "bond", "symbol": "UST10Y", "issuer": "US Treasury", "coupon_rate": 4.5, "maturity_date": "2035-01-01", "face_value": 1000 },
+  { "security_type": "bond", "symbol": "AAPL2030", "issuer": "Apple Inc.", "coupon_rate": 3.2, "maturity_date": "2030-06-15" },
+  { "security_type": "bond", "symbol": "CORP2029", "issuer": "Example Corp", "coupon_rate": 6.0, "maturity_date": "2029-12-31", "face_value": 5000 },
+
+  { "security_type": "bond", "symbol": "BADBOND", "issuer": "", "coupon_rate": 5.0, "maturity_date": "2030-01-01" },
+  { "security_type": "bond", "symbol": "BADBOND2", "issuer": "Issuer", "coupon_rate": -1.0, "maturity_date": "2030-01-01" },
+  { "security_type": "bond", "symbol": "BADBOND3", "issuer": "Issuer", "coupon_rate": 5.0, "maturity_date": "2020-01-01" },
+
+  { "security_type": "option", "symbol": "AAPL_2026C150", "underlying_symbol": "AAPL", "strike": 150, "expiration": "2030-01-01", "option_type": "CALL" },
+  { "security_type": "option", "symbol": "AAPL_2026P120", "underlying_symbol": "AAPL", "strike": 120, "expiration": "2030-01-01", "option_type": "PUT" },
+  { "security_type": "option", "symbol": "TSLA_C500", "underlying_symbol": "TSLA", "strike": 500, "expiration": "2031-06-01", "option_type": "CALL" },
+
+  { "security_type": "option", "symbol": "BADOPT1", "underlying_symbol": "", "strike": 150, "expiration": "2030-01-01", "option_type": "CALL" },
+  { "security_type": "option", "symbol": "BADOPT2", "underlying_symbol": "AAPL", "strike": -1, "expiration": "2030-01-01", "option_type": "PUT" },
+  { "security_type": "option", "symbol": "BADOPT3", "underlying_symbol": "AAPL", "strike": 150, "expiration": "2020-01-01", "option_type": "CALL" }
+]
