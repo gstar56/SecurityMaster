@@ -1,0 +1,425 @@
+{
+  "items": [
+    {
+      "security_type": "  BOND  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": "  Example Name  ",
+      "issuer": "  US Treasury ",
+      "coupon_rate": -1,
+      "maturity_date": "2020-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "underlying_symbol": "",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": "PUT"
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2035-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  BOND  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "",
+      "coupon_rate": -1,
+      "maturity_date": "2035-01-01",
+      "face_value": "1000"
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2020-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  aapl  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  ETF  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": " nasdaq ",
+      "fund_family": " vanguard "
+    },
+    {
+      "security_type": "  etf  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "exchange": null,
+      "fund_family": null
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": " usd ",
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  ETF  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null,
+      "fund_family": " vanguard "
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  aapl  ",
+      "currency": null,
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "underlying_symbol": "",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": "PUT"
+    },
+    {
+      "security_type": "  CRYPTO  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "quote_currency": " usd "
+    },
+    {
+      "security_type": "  etf  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null,
+      "fund_family": null
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "underlying_symbol": " aapl ",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": " call "
+    },
+    {
+      "security_type": "  BOND  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "",
+      "coupon_rate": -1,
+      "maturity_date": "2035-01-01",
+      "face_value": "1000"
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2020-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  crypto  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "quote_currency": "eur"
+    },
+    {
+      "security_type": "  ETF  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": " nasdaq ",
+      "fund_family": " vanguard "
+    },
+    {
+      "security_type": "  crypto  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "quote_currency": "eur"
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2020-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  EQUITY  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "exchange": null
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2035-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  EQUITY  ",
+      "symbol": "  SPY  ",
+      "currency": " usd ",
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  etf  ",
+      "symbol": "  aapl  ",
+      "currency": null,
+      "name": null,
+      "exchange": null,
+      "fund_family": null
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": 4.5,
+      "maturity_date": "2035-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  BOND  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "",
+      "coupon_rate": -1,
+      "maturity_date": "2035-01-01",
+      "face_value": "1000"
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": "  Example Name  ",
+      "underlying_symbol": " aapl ",
+      "strike": 150,
+      "expiration": "2020-01-01",
+      "option_type": " call "
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  CRYPTO  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "quote_currency": " usd "
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "underlying_symbol": "",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": "PUT"
+    },
+    {
+      "security_type": "  crypto  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "quote_currency": " usd "
+    },
+    {
+      "security_type": "  EQUITY  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "underlying_symbol": "",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": "PUT"
+    },
+    {
+      "security_type": "  BOND  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "issuer": "  US Treasury ",
+      "coupon_rate": -1,
+      "maturity_date": "2020-01-01",
+      "face_value": null
+    },
+    {
+      "security_type": "  etf  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null,
+      "fund_family": null
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "underlying_symbol": " aapl ",
+      "strike": 150,
+      "expiration": "2030-01-01",
+      "option_type": " call "
+    },
+    {
+      "security_type": "  EQUITY  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  option  ",
+      "symbol": "  btc-usd  ",
+      "currency": " usd ",
+      "name": null,
+      "underlying_symbol": " aapl ",
+      "strike": 150,
+      "expiration": "2020-01-01",
+      "option_type": " call "
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "issuer": "",
+      "coupon_rate": 4.5,
+      "maturity_date": "2035-01-01",
+      "face_value": "1000"
+    },
+    {
+      "security_type": "  EQUITY  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": " usd ",
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  CRYPTO  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": null,
+      "quote_currency": "eur"
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": " nasdaq "
+    },
+    {
+      "security_type": "  equity  ",
+      "symbol": "  SPY  ",
+      "currency": null,
+      "name": null,
+      "exchange": null
+    },
+    {
+      "security_type": "  ETF  ",
+      "symbol": "  SPY  ",
+      "currency": " usd ",
+      "name": null,
+      "exchange": " nasdaq ",
+      "fund_family": " vanguard "
+    },
+    {
+      "security_type": "  bond  ",
+      "symbol": "  btc-usd  ",
+      "currency": null,
+      "name": "  Example Name  ",
+      "issuer": "",
+      "coupon_rate": 4.5,
+      "maturity_date": "2035-01-01",
+      "face_value": "1000"
+    }
+  ]
+}
