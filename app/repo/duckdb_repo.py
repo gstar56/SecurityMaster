@@ -224,7 +224,7 @@ def search_securities(filters: SearchFilters) -> list[SecurityResponse]:
     if where_clauses:
         sql += " WHERE " + " AND ".join(where_clauses) # Combine clauses with AND
 
-    sql += "ORDER BY symbol ASC LIMIT ? OFFSET ?"
+    sql += " ORDER BY symbol ASC LIMIT ? OFFSET ?"
     params.extend([filters.limit, filters.offset])
 
     import json
@@ -250,5 +250,4 @@ def search_securities(filters: SearchFilters) -> list[SecurityResponse]:
         results.append(SecurityResponse(security_id=security_id, security=domain))
     
     return results
-
 
