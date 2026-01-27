@@ -65,14 +65,14 @@ class CryptoCreate(SecurityCreateBase):
         return v2
 
 class BondCreate(SecurityCreateBase):
-    security_type: str = Field("bond", frozen=True)
+    security_type: Literal["bond"] = Field("bond", description="Discriminator for bond payloads")
     issuer: str = Field(..., min_length=2, max_length=200)
-    coupon_rate: str = Field(..., ge=0.0, le=100.0)
-    maturity_date: date = Field(...)
-    face_value: float = Field(1000.0, gt=0.0)
+    coupon_rate: float = Field(..., ge=0.0, le=100.0, description="Annual coupon rate as a percent")
+    maturity_date: date = Field(..., description="Date the bond matures")
+    face_value: float = Field(1000.0, gt=0.0, description="Face value of the bond")
 
 class OptionCreate(SecurityCreateBase):
-    security_type: str = Field("option", frozen=True)
+    security_type: Literal["option"] = Field("option", description="Discriminator for option payloads")
     underlying_symbol: str = Field(..., min_length=1, max_length=20)
     strike: float = Field(..., gt=0.0)
     expiration: date = Field(...)

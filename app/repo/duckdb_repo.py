@@ -114,7 +114,7 @@ def _create_domain_from_create_payload(payload: SecurityCreate):
         currency=payload.currency,
         underlying_symbol=getattr(payload, "underlying_symbol"),
         strike=getattr(payload, "strike"),
-        expiration_date=getattr(payload, "expiration"),
+        expiration=getattr(payload, "expiration"),
         option_type=getattr(payload, "option_type"),
     )
 
@@ -139,7 +139,7 @@ def create_security(payload:SecurityCreate, security_id: str) -> SecurityRespons
         conn.execute(
             """
             INSERT INTO securities (
-                security_id, security_type, symbol, name, currecy, created_at_utc, payload_json
+                security_id, security_type, symbol, name, currency, created_at_utc, payload_json
             ) VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
@@ -224,7 +224,7 @@ def search_securities(filters: SearchFilters) -> list[SecurityResponse]:
     if where_clauses:
         sql += " WHERE " + " AND ".join(where_clauses) # Combine clauses with AND
 
-    sql += " ORDER BY symbol ASC LIMIT ? OFFSET ?"
+    sql += " LIMIT ? OFFSET ?"
     params.extend([filters.limit, filters.offset])
 
     import json

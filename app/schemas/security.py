@@ -188,6 +188,12 @@ class BondSecurity(SecurityBase):
         description="Date the bond matures (YYYY-MM-DD)"
     )
 
+    face_value: float = Field(
+        default=1000.0,
+        gt=0.0,
+        description="Face value of the bond (default 1000.0)"
+    )
+
     @model_validator(mode="after")
     def bond_rules(self) -> "BondSecurity":
         """

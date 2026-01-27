@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import Any, Callable
 from app.schemas.api import SecurityResponse
-from domain.sorting import SortSpec
+from app.domain.sorting import SortSpec
 
 def _get_field_value(item: SecurityResponse, field: str) -> Any:
     """

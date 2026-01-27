@@ -121,7 +121,7 @@ def _filter_allowed_keys(clean_row: dict[str, Any]) -> dict[str, Any]:
     """
     sec_type = str(clean_row.get("security_type", "")).strip().lower()
     allowed = ALLOWED_KEYS_BY_TYPE.get(sec_type, COMMON_KEYS)
-    return {k: v for k, v in row.items() if k in allowed}
+    return {k: v for k, v in clean_row.items() if k in allowed}
 
 def bulk_create_securities(items: list[dict[str, Any]]) -> BulkSecurityCreateResponse:
     """
