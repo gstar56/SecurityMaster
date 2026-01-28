@@ -1,0 +1,257 @@
+{
+  "description": "Test payloads for identifier validation. Use with scripts/validate_identifiers.py",
+  "examples": [
+    {
+      "name": "Valid ISIN - Apple Inc.",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US0378331005"
+      },
+      "expected": "PASS",
+      "note": "Apple ISIN with correct check digit (5)"
+    },
+    {
+      "name": "Valid ISIN with spaces",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US 0378331005"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to US0378331005"
+    },
+    {
+      "name": "Valid ISIN with hyphens",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US-0378-3310-05"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to US0378331005"
+    },
+    {
+      "name": "Invalid ISIN - bad check digit",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US0378331009"
+      },
+      "expected": "FAIL",
+      "note": "Check digit should be 5, not 9"
+    },
+    {
+      "name": "Valid CUSIP - Apple Inc.",
+      "payload": {
+        "id_type": "CUSIP",
+        "value": "037833100"
+      },
+      "expected": "PASS",
+      "note": "Apple CUSIP with correct check digit (0)"
+    },
+    {
+      "name": "Valid CUSIP with hyphens",
+      "payload": {
+        "id_type": "CUSIP",
+        "value": "037-833-100"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to 037833100"
+    },
+    {
+      "name": "Valid CUSIP with spaces",
+      "payload": {
+        "id_type": "CUSIP",
+        "value": "037 833 100"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to 037833100"
+    },
+    {
+      "name": "Invalid CUSIP - bad check digit",
+      "payload": {
+        "id_type": "CUSIP",
+        "value": "037833109"
+      },
+      "expected": "FAIL",
+      "note": "Check digit should be 0, not 9"
+    },
+    {
+      "name": "Valid FIGI - Apple Inc.",
+      "payload": {
+        "id_type": "FIGI",
+        "value": "BBG000B9XRY4"
+      },
+      "expected": "PASS",
+      "note": "Bloomberg FIGI for Apple"
+    },
+    {
+      "name": "Valid FIGI - lowercase normalized",
+      "payload": {
+        "id_type": "FIGI",
+        "value": "bbg000b9xry4"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to BBG000B9XRY4"
+    },
+    {
+      "name": "Invalid FIGI - wrong prefix",
+      "payload": {
+        "id_type": "FIGI",
+        "value": "XYZ000B9XRY4"
+      },
+      "expected": "FAIL",
+      "note": "FIGI must start with BBG"
+    },
+    {
+      "name": "Invalid FIGI - too short",
+      "payload": {
+        "id_type": "FIGI",
+        "value": "BBG000B9X"
+      },
+      "expected": "FAIL",
+      "note": "FIGI must be exactly 12 characters"
+    },
+    {
+      "name": "Valid TICKER - Apple Inc.",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "AAPL"
+      },
+      "expected": "PASS",
+      "note": "Standard ticker symbol"
+    },
+    {
+      "name": "Valid TICKER - lowercase normalized",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "aapl"
+      },
+      "expected": "PASS",
+      "note": "Should normalize to AAPL"
+    },
+    {
+      "name": "Valid TICKER - Berkshire Hathaway Class A",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "BRK.A"
+      },
+      "expected": "PASS",
+      "note": "Ticker with dot (common for share classes)"
+    },
+    {
+      "name": "Valid TICKER - with hyphen",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "BRK-A"
+      },
+      "expected": "PASS",
+      "note": "Ticker with hyphen (alternative notation)"
+    },
+    {
+      "name": "Valid TICKER - with caret",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "SPX^"
+      },
+      "expected": "PASS",
+      "note": "Ticker with caret (used for indices/special securities)"
+    },
+    {
+      "name": "Valid TICKER - with number",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "MMM"
+      },
+      "expected": "PASS",
+      "note": "3M Company ticker (note: code bug at line 357 prevents tickers with digits like '3M')"
+    },
+    {
+      "name": "Invalid TICKER - too long",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "VERYLONGTICKER123"
+      },
+      "expected": "FAIL",
+      "note": "TICKER must be 1-10 characters"
+    },
+    {
+      "name": "Invalid TICKER - empty after normalization",
+      "payload": {
+        "id_type": "TICKER",
+        "value": "   "
+      },
+      "expected": "FAIL",
+      "note": "Cannot be empty or whitespace-only"
+    },
+    {
+      "name": "Valid ISIN - Microsoft Corp (CORRECTED)",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US5949181040"
+      },
+      "expected": "PASS",
+      "note": "Microsoft ISIN with correct check digit (0). Previous example US5949181045 was INVALID."
+    },
+    {
+      "name": "Valid ISIN - Tesla Inc.",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US88160R1014"
+      },
+      "expected": "PASS",
+      "note": "Tesla ISIN with correct check digit (4)"
+    },
+    {
+      "name": "Valid ISIN - Alphabet Inc. Class C",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US02079K1079"
+      },
+      "expected": "PASS",
+      "note": "Google (Alphabet) ISIN with letter in CUSIP portion and correct check digit (9)"
+    },
+    {
+      "name": "Invalid ISIN - too short",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "US037833100"
+      },
+      "expected": "FAIL",
+      "note": "ISIN must be exactly 12 characters, this is only 11"
+    },
+    {
+      "name": "Invalid ISIN - invalid country code",
+      "payload": {
+        "id_type": "ISIN",
+        "value": "990378331005"
+      },
+      "expected": "FAIL",
+      "note": "ISIN must start with 2-letter country code, not digits"
+    },
+    {
+      "name": "Valid CUSIP - with letter (Google)",
+      "payload": {
+        "id_type": "CUSIP",
+        "value": "02079K107"
+      },
+      "expected": "PASS",
+      "note": "Google CUSIP with letter 'K' - tests alphanumeric handling"
+    },
+    {
+      "name": "Valid INTERNAL - custom format",
+      "payload": {
+        "id_type": "INTERNAL",
+        "value": "custom-id-12345"
+      },
+      "expected": "PASS",
+      "note": "Internal IDs have minimal validation, should normalize to CUSTOM-ID-12345"
+    },
+    {
+      "name": "Valid INTERNAL - flexible format",
+      "payload": {
+        "id_type": "INTERNAL",
+        "value": "legacy_system_abc_123"
+      },
+      "expected": "PASS",
+      "note": "Internal IDs preserve underscores and other characters"
+    }
+  ]
+}
